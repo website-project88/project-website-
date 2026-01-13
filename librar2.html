@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>DSU Library Collection</title>
+    <link rel="stylesheet" href="librar2.css">
+</head>
+<body>
+    <div class="library-header">
+        <h1>Book Collection</h1>
+        <p>Best Reads, Your Way!</p>
+    </div>
+    <form onsubmit="return false;">
+        <input type="search" id="searchInput" placeholder="Search book title">
+        <button class="search-button">Search</button>
+    </form>
+    <table>
+        <thead>
+            <tr>
+                <th>Book Title</th>
+                <th>Author</th>
+                <th>Publisher</th>
+                <th>Year</th>
+                <th>Availability</th>
+                <th>Price</th>
+                <th class="action">Actions</th>
+            </tr>
+        </thead>
+        <tbody id="bookTable">
+            <tr>
+                <td>The Mysterious Island</td>
+                <td>Jules Verne</td>
+                <td>Pierre-Jules Hetzel</td>
+                <td>1874</td>
+                <td class="Available">Available</td>
+                <td>$25</td>
+                <td>
+                    <button class="buy-btn">Buy ($25)</button>
+                    <button class="borrow-btn">Borrow</button>
+                    <button class="cart-btn">Add to Cart</button>
+                </td>
+            </tr>
+            <tr>
+                <td>The Time Machine</td>
+                <td>H.G. Wells</td>
+                <td>Heinemann</td>
+                <td>1895</td>
+                <td class="not-Available">Not Available</td>
+                <td>$18</td>
+                <td>
+                    <button class="buy-btn">Buy ($18)</button>
+                    <button class="borrow-btn">Borrow</button>
+                    <button class="cart-btn">Add to Cart</button>
+                </td>
+            </tr>
+            <tr>
+                <td>The Count of Monte Cristo</td>
+                <td>Alexandre Dumas</td>
+                <td>Pierre-Jules Hetzel</td>
+                <td>1844</td>
+                <td class="Available">Available</td>
+                <td>$30</td>
+                <td>
+                    <button class="buy-btn">Buy ($30)</button>
+                    <button class="borrow-btn">Borrow</button>
+                    <button class="cart-btn">Add to Cart</button>
+                </td>
+            </tr>
+            <tr>
+                <td>The Three Musketeers</td>
+                <td>Alexandre Dumas</td>
+                <td>Pierre-Jules Hetzel</td>
+                <td>1844</td>
+                <td class="not-Available">Not Available</td>
+                <td>$20</td>
+                <td>
+                    <button class="buy-btn">Buy ($20)</button>
+                    <button class="borrow-btn">Borrow</button>
+                    <button class="cart-btn">Add to Cart</button>
+                </td>
+            </tr>
+            <tr>
+                <td>The Picture of Dorian Gray</td>
+                <td>Oscar Wilde</td>
+                <td>Lippincott's Monthly Magazine</td>
+                <td>1890</td>
+                <td class="Available">Available</td>
+                <td>$15</td>
+                <td>
+                    <button class="buy-btn">Buy ($15)</button>
+                    <button class="borrow-btn">Borrow</button>
+                    <button class="cart-btn">Add to Cart</button>
+                </td>
+            </tr>
+            <tr>
+                <td>The War of the Worlds</td>
+                <td>H.G. Wells</td>
+                <td>Heinemann</td>
+                <td>1898</td>
+                <td class="Available">Available</td>
+                <td>$22</td>
+                <td>
+                    <button class="buy-btn">Buy ($22)</button>
+                    <button class="borrow-btn">Borrow</button>
+                    <button class="cart-btn">Add to Cart</button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <br>
+    <a href="end.html" class="btn">Next Page</a>
+    <script>
+        document.getElementById("searchInput").addEventListener("keyup", function () {
+            let filter = this.value.toLowerCase();
+            let rows = document.querySelectorAll("#bookTable tr");
+
+            rows.forEach(function (row) {
+                let title = row.cells[0].textContent.toLowerCase();
+                row.style.display = title.includes(filter) ? "" : "none";
+            });
+        });
+
+        document.querySelectorAll(".buy-btn").forEach(btn => {
+            btn.onclick = () => alert("Book purchased successfully!");
+        });
+
+        document.querySelectorAll(".borrow-btn").forEach(btn => {
+            btn.onclick = () => alert("Book borrowed successfully!");
+        });
+
+        document.querySelectorAll(".cart-btn").forEach(btn => {
+            btn.onclick = () => alert("Book added to cart!");
+        });
+    </script>
+
+</body>
+</html>
